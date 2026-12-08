@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="SIM-MADRASAH — Sistem Informasi Manajemen Madrasah Terintegrasi">
+  <title>Masuk · SIM-MADRASAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== LAYAR LOGIN: 5 peran (sesuai desain Stitch) ===== -->
+  <main id="vLogin" class="login" hidden>
+    <p class="login-aksen arab" aria-hidden="true">بِسْمِ ٱللّٰهِ ٱلرَّحْمٰنِ ٱلرَّحِيمِ</p>
+    <section class="login-card">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SM</div>
+        <div>
+          <h1>SIM-MADRASAH</h1>
+          <p class="sub">Sistem Informasi Manajemen Madrasah</p>
+        </div>
+      </div>
+      <h2 class="judul-login">Masuk &amp; Pilih Peran</h2>
+      <form id="formLogin" novalidate>
+        <div id="peran" class="peran-grid" role="radiogroup" aria-label="Pilih peran"></div>
+        <label class="fld">Username
+          <input id="lUser" class="input" autocomplete="username" required>
+        </label>
+        <label class="fld">Kata sandi
+          <input id="lPass" class="input" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="lErr" class="err" hidden></p>
+        <button class="btn primary block" type="submit">Masuk</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== SHELL APLIKASI ===== -->
+  <div id="vApp" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SM</div>
+        <div>
+          <strong>SIM-MADRASAH</strong>
+          <small id="sbPortal"></small>
+        </div>
+      </div>
+      <nav id="navDesktop" class="nav" aria-label="Menu utama"></nav>
+      <div class="side-foot"><small id="sbUser"></small></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <span class="tb-judul">Panel Madrasah</span>
+        <div class="tb-kanan">
+          <span id="tbUser" class="user-chip"></span>
+          <button id="btnTema" class="btn ghost sm" type="button">Mode gelap</button>
+          <button id="btnKeluar" class="btn ghost sm" type="button">Keluar</button>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+
+    <nav id="navMobile" class="bottomnav" aria-label="Navigasi bawah"></nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="loader" class="loader" hidden><span></span></div>
+
+  <!-- SheetJS untuk impor/ekspor Excel di browser (bukan di GAS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
